@@ -1,0 +1,63 @@
+CREATE DATABASE IF NOT EXISTS messenger CHARACTER SET utf8mb4;
+USE messenger;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(30) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS rooms (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(30) NOT NULL UNIQUE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS messages (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    sender_id INT NOT NULL,
+    room_id INT NULL,
+    receiver_id INT NULL,
+    text VARCHAR(500) NOT NULL,
+    sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_messages_sender FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_messages_room FOREIGN KEY (room_id) REFERENCES rooms (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_messages_receiver FOREIGN KEY (receiver_id) REFERENCES users (id) ON DELETE RESTRICT,
+    CONSTRAINT chk_messages_one_destination CHECK ((room_id IS NULL) <> (receiver_id IS NULL))
+) ENGINE = InnoDB;
+
+INSERT INTO rooms (name) VALUES ('general')
+ON DUPLICATE KEY UPDATE name = 'general';
+
+CREATE DATABASE IF NOT EXISTS messenger_test CHARACTER SET utf8mb4;
+USE messenger_test;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(30) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS rooms (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(30) NOT NULL UNIQUE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS messages (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    sender_id INT NOT NULL,
+    room_id INT NULL,
+    receiver_id INT NULL,
+    text VARCHAR(500) NOT NULL,
+    sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_messages_sender FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_messages_room FOREIGN KEY (room_id) REFERENCES rooms (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_messages_receiver FOREIGN KEY (receiver_id) REFERENCES users (id) ON DELETE RESTRICT,
+    CONSTRAINT chk_messages_one_destination CHECK ((room_id IS NULL) <> (receiver_id IS NULL))
+) ENGINE = InnoDB;
+
+INSERT INTO rooms (name) VALUES ('general')
+ON DUPLICATE KEY UPDATE name = 'general';
