@@ -1,14 +1,15 @@
 package messenger.server;
 
 import java.util.List;
+import java.util.Locale;
 
-public class Command {
-    private String name;
-    private List<String> args;
+public final class Command {
+    private final String name;
+    private final List<String> args;
 
     public Command(String name, List<String> args) {
-        this.name = name;
-        this.args = args;
+        this.name = name.toUpperCase(Locale.ROOT);
+        this.args = List.copyOf(args);
     }
 
     public String getName() {

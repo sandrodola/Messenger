@@ -18,7 +18,9 @@ public class ServerListener implements Runnable {
                 System.out.println(line);
             }
         } catch (IOException e) {
-            System.err.println("Connection lost: " + e.getMessage());
+            System.err.println("Disconnected from server.");
+            return;
         }
+        System.out.println("Disconnected from server.");
     }
 }

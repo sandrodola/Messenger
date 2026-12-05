@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.net.ConnectException;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 
@@ -14,6 +15,7 @@ public class ChatClient {
                     new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
 
             var out = new PrintWriter(socket.getOutputStream(), true, StandardCharsets.UTF_8);
+            System.out.println("Connected to localhost:5000");
 
             Thread listener = new Thread(new ServerListener(in));
             listener.start();
@@ -25,6 +27,8 @@ public class ChatClient {
             listener.join();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+        } catch (ConnectException e) {
+            System.err.println("Cannot connect to localhost:5000. Is the server running?");
         } catch (IOException e) {
             System.err.println("Client connection error: " + e.getMessage());
         }

@@ -12,7 +12,7 @@ public class ChatServer {
     private final int port;
     private final Database db;
 
-    public ChatServer(Database db, int port) {
+    public ChatServer(int port, Database db) {
         this.db = db;
         this.port = port;
     }
@@ -23,6 +23,7 @@ public class ChatServer {
         var rooms = new RoomDao(db);
         var messages = new MessageDao(db);
         try (var server = new ServerSocket(port)) {
+            System.out.println("Server started on port " + server.getLocalPort());
             while (true) {
                 var socket = server.accept();
                 try {
@@ -46,7 +47,7 @@ public class ChatServer {
                 "root",
                 System.getenv("MESSENGER_DB_PASSWORD"));
         try {
-            new ChatServer(db, 5000).start();
+            new ChatServer(5000, db).start();
         } catch (IOException e) {
             System.err.println("Server error: " + e.getMessage());
         }
